@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inova Calhas, Vidros e Esquadrias | Teresópolis</title>
+    <style>
+        /* CSS Básico e Elegante */
+        :root {
+            --primary: #120856;
+            --secondary: #25d366; /* Cor do WhatsApp */
+            --dark: #333;
+            --light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: white;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .hero {
+            background: url('../fundo.png') center/cover;
+            height: 60vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            font-size: 1.5rem;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 28px 24px;
+            border-radius: 10px;
+            text-align: center;
+            transition: box-shadow 0.3s, transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(18,8,86,0.12);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px;
+            text-align: left;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .card ul li::before {
+            content: '✔';
+            color: var(--primary);
+            margin-right: 8px;
+            font-size: 0.8rem;
+        }
+
+        .card .btn-orcamento {
+            margin-top: auto;
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .card .btn-orcamento:hover {
+            background: #1e0fa3;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Carrossel */
+        #galeria {
+            background: var(--light);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        #galeria h2 {
+            max-width: 1000px;
+            margin: 0 auto 20px;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-track img {
+            min-width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        .carousel-btn.prev { left: 10px; }
+        .carousel-btn.next { right: 10px; }
+        .carousel-btn:hover { background: rgba(0,0,0,0.8); }
+
+        .carousel-dots {
+            margin-top: 12px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #bbb;
+            border-radius: 50%;
+            margin: 0 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active { background: var(--primary); }
+
+        /* Responsivo Mobile */
+        @media (max-width: 600px) {
+            header img { width: 150px; }
+
+            .hero { height: 70vh; }
+            .hero h2 { font-size: 1.3rem; }
+            .hero p { font-size: 0.95rem; }
+            .btn-whatsapp { padding: 12px 22px; font-size: 1rem; }
+
+            section { padding: 30px 16px; }
+
+            h1 { font-size: 1.4rem !important; }
+            h2 { font-size: 1.3rem; }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .card .btn-orcamento {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+            }
+
+            .carousel-track img {
+                height: 220px;
+            }
+
+            .carousel-btn {
+                padding: 8px 12px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="../Logo.png" alt="Inova Calhas Logo" width="200px">
+    </header>
+
+    <section class="hero">
+        <h2>Especialista em Calhas, Vidros e Esquadrias</h2>
+        <p>Qualidade e precisão para sua obra em Teresópolis e região.</p>
+        <a href="https://wa.me/5521991062546?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento." class="btn-whatsapp">Solicitar Orçamento Grátis</a>
+    </section>
+
+    <section id="sobre">
+    <div class="about-content">
+                <div class="rating-badge">
+                    <span class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </span>
+                    <h1 font-size="3rem"><strong> A 5 estrelas nº 1 da região!</strong></h1>
+                </div>
+                <h2>Inova Calhas, Vidros e Esquadrias</h2>
+                <p>A <strong>Inova</strong> nasceu com o compromisso de oferecer soluções de alto padrão em Teresópolis. Especialistas em transformar projetos em realidade, combinamos técnica apurada e materiais de primeira linha para garantir proteção e beleza ao seu imóvel.</p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Referência em Qualidade:</strong> Somos a empresa mais bem avaliada da região, fruto da nossa transparência e dedicação total ao cliente.
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tools"></i>
+                        <div>
+                            <strong>Mão de Obra Especializada:</strong> Equipe treinada para instalações seguras em calhas, esquadrias de alumínio e vidros temperados.
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>Durabilidade Garantida:</strong> Trabalhamos apenas com materiais resistentes às intempéries, focando na longevidade da sua obra.
+                        </div>
+                    </div>
+                </div>
+    </section>
+
+
+    <section id="galeria">
+        <h2>Nossos Trabalhos</h2>
+        <div class="carousel-wrapper">
+            <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#10094;</button>
+            <div class="carousel-track" id="carouselTrack">
+                <img src="fotos/foto1.jpg" alt="Trabalho 1">
+                <img src="fotos/foto2.jpg" alt="Trabalho 2">
+                <img src="fotos/foto3.jpg" alt="Trabalho 3">
+                <img src="fotos/foto4.jpg" alt="Trabalho 4">
+                <img src="fotos/foto5.jpg" alt="Trabalho 5">
+                <img src="fotos/foto6.jpg" alt="Trabalho 6">
+                <img src="fotos/foto7.jpg" alt="Trabalho 7">
+                <img src="fotos/foto8.jpg" alt="Trabalho 8">
+                <img src="fotos/foto9.jpg" alt="Trabalho 9">
+                <img src="fotos/foto10.jpg" alt="Trabalho 10">
+            </div>
+            <button class="carousel-btn next" onclick="moveCarousel(1)">&#10095;</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <section id="servicos">
+        <h2>Nossos Serviços</h2>
+        <div class="services">
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h3>Calhas e Rufos</h3>
+                <p>Proteja seu imóvel das chuvas com um sistema de drenagem eficiente e durável, instalado por quem entende do assunto.</p>
+                <ul>
+                    <li>Calhas em alumínio, fabricados na hora</li>
+                    <li>Sem emendas e sob medida</li>
+                    <li>Manutenção e limpeza de calhas</li>
+                    <li>Calhas sem suporte aparente</li>
+                </ul>
+                <a href="https://wa.me/5521991062546?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Calhas%20e%20Rufos." class="btn-orcamento">Pedir Orçamento</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🪟</div>
+                <h3>Vidros Temperados</h3>
+                <p>Segurança, elegância e modernidade para ambientes residenciais e comerciais com vidros de alta qualidade.</p>
+                <ul>
+                    <li>Box para banheiro</li>
+                    <li>Portas e janelas em vidro temperado</li>
+                    <li>Fechamentos de varanda e sacada</li>
+                    <li>Espelhos e divisórias de ambiente</li>
+                    <li>Pergolados e demais estruturas</li>
+                </ul>
+                <a href="https://wa.me/5521991062546?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Vidros%20Temperados." class="btn-orcamento">Pedir Orçamento</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔩</div>
+                <h3>Esquadrias de Alumínio</h3>
+                <p>Soluções personalizadas em alumínio que unem estética refinada, isolamento térmico e resistência ao tempo.</p>
+                <ul>
+                    <li>Janelas de correr, basculantes e outros</li>
+                    <li>Portas de alumínio com e sem vidro</li>
+                    <li>Fachadas e coberturas em alumínio</li>
+                    <li>Portões em alumínio</li>
+                    <li>Fabricação e instalação sob medida</li>
+                </ul>
+                <a href="https://wa.me/5521991062546?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Esquadrias%20de%20Alumínio." class="btn-orcamento">Pedir Orçamento</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Inova Calhas - Estrada Rio Bahia, Km 78, Teresópolis - RJ</p>
+    </footer>
+
+    <script>
+        // JS para atualizar o ano automaticamente no rodapé
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Carrossel
+        const track = document.getElementById('carouselTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+        const total = track.children.length;
+        let current = 0;
+        let autoPlay = setInterval(() => moveCarousel(1), 4000);
+
+        // Cria os dots
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goTo(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function goTo(index) {
+            current = (index + total) % total;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+        }
+
+        function moveCarousel(dir) {
+            clearInterval(autoPlay);
+            goTo(current + dir);
+            autoPlay = setInterval(() => moveCarousel(1), 4000);
+        }
+
+        // Exemplo de função para logar cliques (bom para marketing futuro)
+        document.querySelector('.btn-whatsapp').addEventListener('click', function() {
+            console.log('Cliente clicou no botão de orçamento!');
+        });
+    </script>
+</body>
+</html>
